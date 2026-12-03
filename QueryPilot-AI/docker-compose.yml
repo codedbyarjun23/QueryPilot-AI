@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: querypilot_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: querypilot
+      POSTGRES_USER: querypilot_user
+      POSTGRES_PASSWORD: querypilot_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U querypilot_user -d querypilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
